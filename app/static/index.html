@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autonomous Document Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Python AI Engineer Challenge</p>
+            <h1>Autonomous Document Agent</h1>
+          </div>
+          <div class="status-strip">
+            <span class="status-dot" id="healthDot"></span>
+            <span id="healthText">Checking API</span>
+          </div>
+        </header>
+
+        <section class="console">
+          <div class="composer">
+            <div class="composer-head">
+              <div>
+                <p class="label">Request</p>
+                <h2>Generate a business document</h2>
+              </div>
+              <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API docs</a>
+            </div>
+
+            <textarea id="requestInput" spellcheck="true"></textarea>
+
+            <div class="sample-row" aria-label="Sample requests">
+              <button class="sample active" data-sample="standard" type="button">Standard</button>
+              <button class="sample" data-sample="complex" type="button">Complex</button>
+              <button class="sample" data-sample="technical" type="button">Technical</button>
+            </div>
+
+            <div class="action-row">
+              <button class="primary" id="runButton" type="button">
+                <span class="button-icon">▶</span>
+                Run Agent
+              </button>
+              <button class="secondary" id="clearButton" type="button">Clear</button>
+            </div>
+          </div>
+
+          <aside class="live-panel">
+            <p class="label">Live Run</p>
+            <div class="run-state" id="runState">Ready</div>
+            <div class="progress-track">
+              <span id="progressBar"></span>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <span id="docType">-</span>
+                <small>Document type</small>
+              </div>
+              <div>
+                <span id="llmMode">-</span>
+                <small>LLM mode</small>
+              </div>
+              <div>
+                <span id="stepCount">0</span>
+                <small>Agent steps</small>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="results-grid">
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <div>
+                <p class="label">Output</p>
+                <h2 id="resultTitle">No document generated yet</h2>
+              </div>
+              <a class="download disabled" id="downloadLink" href="#" aria-disabled="true">Download DOCX</a>
+            </div>
+            <p class="summary" id="summaryText">Run the agent to create a plan, execute it, and build a Word document.</p>
+
+            <div class="document-preview" aria-label="Document preview">
+              <div class="doc-page">
+                <div class="doc-line wide"></div>
+                <div class="doc-line medium"></div>
+                <div class="doc-rule"></div>
+                <div class="doc-block"></div>
+                <div class="doc-line"></div>
+                <div class="doc-line short"></div>
+                <div class="doc-table">
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <p class="label">Agent TODO List</p>
+              <span class="pill" id="planPill">Waiting</span>
+            </div>
+            <ol class="steps" id="planList"></ol>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <p class="label">Execution Trace</p>
+              <span class="pill" id="tracePill">Idle</span>
+            </div>
+            <div class="trace" id="traceList"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head compact">
+              <p class="label">Assumptions</p>
+              <span class="pill" id="assumptionPill">0</span>
+            </div>
+            <ul class="assumptions" id="assumptionList"></ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

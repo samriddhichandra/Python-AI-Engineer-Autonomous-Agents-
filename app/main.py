@@ -18,12 +18,13 @@ GET /download/{file_name}
 GET /health
     Basic liveness probe.
 """
+import os
 import re
-import time
 import uuid
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from app.config import settings
@@ -38,6 +39,10 @@ app = FastAPI(
     description="Accepts a natural language request, plans, executes, and returns a polished .docx",
     version="1.0.0",
 )
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATIC_DIR = os.path.join(BASE_DIR, "app", "static")
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 def _validate_request_guardrail(text: str) -> None:
@@ -57,6 +62,11 @@ def _validate_request_guardrail(text: str) -> None:
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/", include_in_schema=False)
+def ui():
+    return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
 
 @app.post("/agent", response_model=AgentResponse)
